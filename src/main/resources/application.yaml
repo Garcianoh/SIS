@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: hospitalar
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${DB_NAME:sis}
+    username: ${DB_USER:sis}
+    password: ${DB_PASSWORD:postgres_sis}
+
+  data:
+    redis:
+      host: localhost
+      port: 6380
+      password: ${REDIS_PASSWORD:redis_sis}
+
+  mail:
+    host: localhost
+    port: 1025
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
