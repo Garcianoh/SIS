@@ -2,16 +2,19 @@ spring:
   application:
     name: hospitalar
 
+  config:
+    import: optional:file:.env[.properties]
+
   datasource:
-    url: jdbc:postgresql://localhost:5433/${DB_NAME:sis}
-    username: ${DB_USER:sis}
-    password: ${DB_PASSWORD:postgres_sis}
+    url: jdbc:postgresql://localhost:5433/${POSTGRES_DB:sis}
+    username: ${POSTGRES_USER:sis}
+    password: ${POSTGRES_PASSWORD}
 
   data:
     redis:
       host: localhost
       port: 6380
-      password: ${REDIS_PASSWORD:redis_sis}
+      password: ${REDIS_PASSWORD}
 
   mail:
     host: localhost
