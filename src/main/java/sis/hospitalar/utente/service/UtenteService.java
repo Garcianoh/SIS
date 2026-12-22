@@ -42,7 +42,7 @@ public class UtenteService {
 
         Utente utente = utenteRepository.save(Utente.novo(
             utilizadorId, 
-            pedido.dataNacimento(), 
+            pedido.dataNascimento(), 
             pedido.morada().trim(), 
             pedido.localidade().trim(), 
             pedido.codigoPostal().trim(), 

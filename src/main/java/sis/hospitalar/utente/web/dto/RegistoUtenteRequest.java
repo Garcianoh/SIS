@@ -12,7 +12,7 @@ import jakarta.validation.constraints.Size;
 
 public record RegistoUtenteRequest(
     @NotBlank @Size(min = 3, max = 50)
-    @Pattern(regexp = "^[A-Za-z0-9,_-]+$", message = "apenas letras, numeros, ponto, hifen e sublinhados")
+    @Pattern(regexp = "^[A-Za-z0-9._-]+$", message = "apenas letras, numeros, ponto, hifen e sublinhado")
     String login,
 
     @NotBlank @Size(min = 8, max = 72, message = "entre 8 e 72 caracteres")
@@ -26,7 +26,7 @@ public record RegistoUtenteRequest(
     String email,
 
     @NotNull @Past
-    LocalDate dataNacimento,
+    LocalDate dataNascimento,
 
     @NotBlank @Size(max = 200)
     String morada,
@@ -38,8 +38,9 @@ public record RegistoUtenteRequest(
     String codigoPostal,
 
     @NotBlank
-    @Pattern(regexp = "^(\\++244\\s?|00244\\s?)?9\\d{2}[\\s-]?\\d{3}[\\s-]?\\d{3}$",
-            message = "numero angolano invalido: 9 digitos, a comecar por 9")
+    @Size(max = 30)
+    @Pattern(regexp = "^(\\+244\\s?|00244\\s?)?9\\d{2}[\\s-]?\\d{3}[\\s-]?\\d{3}$",
+            message = "numero angolano invalido: 9 digitos a comecar por 9")
     String telefone,
 
     @NotNull

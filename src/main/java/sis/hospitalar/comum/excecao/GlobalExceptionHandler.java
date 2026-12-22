@@ -1,19 +1,19 @@
 package sis.hospitalar.comum.excecao;
 
-import java.net.http.HttpHeaders;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
-import javax.security.sasl.AuthenticationException;
-
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
-import org.springframework.messaging.handler.annotation.support.MethodArgumentNotValidException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -54,17 +54,23 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     
-    protected ResponseEntity<Object> handleMethodArgumentValid(MethodArgumentNotValidException ex,
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
                                                                 HttpHeaders headers,
                                                                 HttpStatusCode status,
                                                                 WebRequest request) {
         List<Map<String, String>> erros = ex.getBindingResult().getFieldErrors().stream()
-                .map(e -> Map.of(
-                    "campo", e.getField(),
-                    "mensagem", e.getDefaultMessage() == null ? "invalido" : e.getDefaultMessage()))
+                .map(e -> Map.of("campo", e.getField(),
+                                "mensagem", String.valueOf(e.getDefaultMessage())))
                 .toList();
-        return construir(HttpStatus.BAD_REQUEST, "dados inválidos", Map.of("erros", erros));
+
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "pedido invalido");
+        problema.setProperty("errors", erros);
+        problema.setProperty("timestamp", Instant.now());
+
+        return ResponseEntity.badRequest().body(problema);
     }
+
     
     private ResponseEntity<Object> construir(HttpStatus status, String detalhe, Map<String, Object> extras) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(status, detalhe);

@@ -27,3 +27,15 @@ spring:
 
   flyway:
     enabled: true
+
+sis:
+  seguranca:
+    origem-permitida: http://localhost:5173
+    cookie.seguro: false
+    jwt:
+      segredo: ${JWT_SECRET}
+      access-ttl: 15m
+      refresh-ttl: 7d
+    login:
+      max-tentativas: 5
+      bloqueio: 15m
