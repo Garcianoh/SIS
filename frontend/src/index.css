@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta do projecto */
+  --color-bordo: #702C3B;          /* primária: cabeçalho, botões, identidade */
+  --color-bordo-escuro: #5A2230;   /* hover da primária */
+  --color-bege: #F3EDE5;           /* fundo principal */
+  --color-grafite: #34343A;        /* texto */
+  --color-grafite-suave: #6B6B73;  /* texto secundário */
+  --color-dourado: #C49A62;        /* destaques (ex.: horário selecionado) */
+  --color-dourado-texto: #7A5A2B;  /* dourado legível sobre fundo claro */
+  --color-dourado-claro: #F1E4CF;  /* fundo de realce suave */
+  --color-borda: #8C857D;          /* contorno de campos */
+  --color-linha: #E1D6C8;          /* divisórias decorativas */
+
+  /* Estados: sempre acompanhados de texto ou ícone */
+  --color-erro: #B3261E;
+  --color-erro-fundo: #FBE9E7;
+  --color-sucesso: #2E6B4F;
+  --color-sucesso-fundo: #E6F2EB;
+  --color-aviso: #8A5300;
+  --color-aviso-fundo: #FFF1D6;
+  --color-info: #2F5D7C;
+  --color-info-fundo: #E6EFF5;
+
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+html {
+  background-color: var(--color-bege);
+  color: var(--color-grafite);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bordo);
+  outline-offset: 2px;
+}
