@@ -17,8 +17,16 @@ spring:
       password: ${REDIS_PASSWORD}
 
   mail:
-    host: localhost
-    port: 1025
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:false}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
 
   jpa:
     hibernate:
@@ -29,6 +37,9 @@ spring:
     enabled: true
 
 sis:
+  notificacao:
+    remetente: ${MAIL_REMETENTE:sis@localhost}
+    url-aplicacao: ${APP_URL:http://localhost:5173}
   seguranca:
     origem-permitida: http://localhost:5173
     cookie.seguro: false
@@ -39,3 +50,9 @@ sis:
     login:
       max-tentativas: 5
       bloqueio: 15m
+mailpit:
+  image: axllent/mailpit:latest
+  container-name: sis-mailpit
+  ports:
+    - "1025:1025"
+    - "8025:8025"

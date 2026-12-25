@@ -25,6 +25,9 @@ public class Especialidade {
     @Column(nullable = false, length = 100)
     private String nome;
 
+    @Column(length = 255)
+    private String descricao;
+
     @Column(nullable = false)
     private boolean ativa = true;
 }

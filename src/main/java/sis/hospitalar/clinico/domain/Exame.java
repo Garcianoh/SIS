@@ -38,6 +38,9 @@ public class Exame {
     @Column(nullable = false)
     private int duracaoMin;
 
+    @Column(length = 255)
+    private String descricao;
+
     @Column(nullable = false)
     private boolean ativo = true;
 }

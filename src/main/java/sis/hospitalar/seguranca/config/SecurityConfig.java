@@ -13,6 +13,8 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import sis.hospitalar.seguranca.domain.Perfil;
 import sis.hospitalar.seguranca.service.JwtService;
 import sis.hospitalar.seguranca.service.TokenRevogadoService;
 
@@ -41,6 +43,7 @@ public class SecurityConfig {
                                 "/api/medicos/**",
                                 "/api/exames/**",
                                 "/actuator/health").permitAll()
+                        .requestMatchers("/api/marcacoes/**").hasAuthority(Perfil.UTENTE.autoridade())
                         .anyRequest().authenticated())
                 .addFilterBefore(new JwtAuthenticationFilter(jwtService, tokensRevogados),
                         UsernamePasswordAuthenticationFilter.class);
