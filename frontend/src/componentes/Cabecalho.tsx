@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { Menu, X } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
@@ -15,24 +15,25 @@ const ligacoes = [
 
 function Logotipo() {
   return (
-    <Link to="/" className="flex items-center gap-3 text-white" aria-label="SIS, página inicial">
-      <svg viewBox="0 0 36 36" className="h-9 w-9" aria-hidden="true">
-        <rect width="36" height="36" rx="6" fill="#C49A62" />
-        <path d="M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z" fill="#702C3B" />
-      </svg>
+    <Link to="/" className="flex items-center gap-3" aria-label="SIS, página inicial">
+      <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-primaria-clara to-primaria shadow-botao">
+        <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+          <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#fff" />
+        </svg>
+      </span>
       <span className="leading-tight">
-        <span className="block text-lg font-bold">SIS</span>
-        <span className="block text-xs text-white/80">Sistema de Informação de Saúde</span>
+        <span className="block text-lg font-bold text-tinta">SIS</span>
+        <span className="block text-[0.65rem] font-bold uppercase tracking-widest text-tinta-fraca">
+          PDC.AO · Saúde
+        </span>
       </span>
     </Link>
   )
 }
 
 const classeLigacao = ({ isActive }: { isActive: boolean }) =>
-  `border-b-2 py-2 text-sm font-bold ${
-    isActive
-      ? 'border-dourado text-white'
-      : 'border-transparent text-white/85 hover:text-white'
+  `px-1 font-bold underline-offset-8 decoration-2 transition-colors hover:text-primaria hover:underline ${
+    isActive ? 'text-primaria underline' : 'text-tinta-suave'
   }`
 
 function AcoesConta({ aoNavegar, className }: { aoNavegar?: () => void; className: string }) {
@@ -41,11 +42,7 @@ function AcoesConta({ aoNavegar, className }: { aoNavegar?: () => void; classNam
   if (utilizador) {
     return (
       <div className={className}>
-        <Link
-          to={rotaInicial(utilizador.perfil)}
-          onClick={aoNavegar}
-          className="rounded border border-dourado px-4 py-2 text-center text-sm font-bold hover:bg-bordo-escuro"
-        >
+        <Link to={rotaInicial(utilizador.perfil)} onClick={aoNavegar} className="botao-contorno">
           Área reservada
         </Link>
         <button
@@ -54,7 +51,7 @@ function AcoesConta({ aoNavegar, className }: { aoNavegar?: () => void; classNam
             aoNavegar?.()
             void sair()
           }}
-          className="rounded bg-dourado px-4 py-2 text-sm font-bold text-grafite hover:brightness-110"
+          className="rounded-xl px-4 py-2.5 text-sm font-bold text-tinta-suave hover:bg-menta-suave hover:text-primaria"
         >
           Sair
         </button>
@@ -64,18 +61,10 @@ function AcoesConta({ aoNavegar, className }: { aoNavegar?: () => void; classNam
 
   return (
     <div className={className}>
-      <Link
-        to="/entrar"
-        onClick={aoNavegar}
-        className="rounded border border-dourado px-4 py-2 text-center text-sm font-bold hover:bg-bordo-escuro"
-      >
+      <Link to="/entrar" onClick={aoNavegar} className="botao-contorno">
         Entrar
       </Link>
-      <Link
-        to="/registar"
-        onClick={aoNavegar}
-        className="rounded bg-dourado px-4 py-2 text-center text-sm font-bold text-grafite hover:brightness-110"
-      >
+      <Link to="/registar" onClick={aoNavegar} className="botao-primario">
         Criar conta
       </Link>
     </div>
@@ -84,13 +73,25 @@ function AcoesConta({ aoNavegar, className }: { aoNavegar?: () => void; classNam
 
 export default function Cabecalho() {
   const [aberto, setAberto] = useState(false)
+  const [rolou, setRolou] = useState(false)
+
+  useEffect(() => {
+    const aoRolar = () => setRolou(window.scrollY > 8)
+    aoRolar()
+    window.addEventListener('scroll', aoRolar, { passive: true })
+    return () => window.removeEventListener('scroll', aoRolar)
+  }, [])
 
   return (
-    <header className="sticky top-0 z-50 bg-bordo text-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3">
+    <header className="sticky top-3 z-50 mx-3 mt-3">
+      <div
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-linha bg-white/90 px-4 backdrop-blur-md transition-all duration-200 ${
+          rolou ? 'py-2 shadow-media' : 'py-3 shadow-suave'
+        }`}
+      >
         <Logotipo />
 
-        <nav aria-label="Navegação principal" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Navegação principal" className="hidden items-center gap-1 lg:flex">
           {ligacoes.map((l) => (
             <NavLink key={l.para} to={l.para} end={l.fim} className={classeLigacao}>
               {l.texto}
@@ -98,11 +99,11 @@ export default function Cabecalho() {
           ))}
         </nav>
 
-        <AcoesConta className="hidden items-center gap-3 lg:flex" />
+        <AcoesConta className="hidden items-center gap-2 lg:flex" />
 
         <button
           type="button"
-          className="rounded p-2 hover:bg-bordo-escuro lg:hidden"
+          className="rounded-lg p-2 text-tinta hover:bg-menta-suave lg:hidden"
           aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={aberto}
           aria-controls="menu-movel"
@@ -112,22 +113,27 @@ export default function Cabecalho() {
         </button>
       </div>
 
-      {aberto && (
-        <div id="menu-movel" className="border-t border-white/15 bg-bordo lg:hidden">
-          <nav aria-label="Navegação principal" className="mx-auto flex max-w-6xl flex-col px-4 py-2">
-            {ligacoes.map((l) => (
-              <NavLink
-                key={l.para}
-                to={l.para}
-                end={l.fim}
-                onClick={() => setAberto(false)}
-                className="border-b border-white/10 py-3 font-bold"
-              >
-                {l.texto}
-              </NavLink>
-            ))}
-            <AcoesConta aoNavegar={() => setAberto(false)} className="flex gap-3 py-4 [&>*]:flex-1" />
-          </nav>
+            {aberto && (
+        <div id="menu-movel" className="mx-auto mt-2 flex max-w-6xl justify-end lg:hidden">
+          <div className="w-1/2 min-w-56 rounded-2xl border border-linha bg-white p-3 shadow-media">
+            <nav aria-label="Navegação principal" className="flex flex-col">
+              {ligacoes.map((l) => (
+                <NavLink
+                  key={l.para}
+                  to={l.para}
+                  end={l.fim}
+                  onClick={() => setAberto(false)}
+                  className={({ isActive }) => `${classeLigacao({ isActive })} py-3 text-base`}
+                >
+                  {l.texto}
+                </NavLink>
+              ))}
+              <AcoesConta
+                aoNavegar={() => setAberto(false)}
+                className="mt-3 flex flex-col gap-2 border-t border-linha pt-4"
+              />
+            </nav>
+          </div>
         </div>
       )}
     </header>

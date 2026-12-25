@@ -14,7 +14,7 @@ export default function RotaProtegida({ perfis }: Props) {
 
   if (aCarregar) {
     return (
-      <p role="status" className="px-4 py-20 text-center text-grafite-suave">
+      <p role="status" className="px-4 py-20 text-center text-tinta-suave">
         A carregar…
       </p>
     )

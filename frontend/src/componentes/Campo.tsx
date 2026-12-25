@@ -4,29 +4,35 @@ interface CampoProps extends ComponentProps<'input'> {
   rotulo: string
   erro?: string
   ajuda?: string
+  obrigatorio?: boolean
 }
 
-export default function Campo({ rotulo, erro, ajuda, className = '', ...resto }: CampoProps) {
+export default function Campo({ rotulo, erro, ajuda, obrigatorio, className = '', ...resto }: CampoProps) {
   const id = useId()
   const idErro = `${id}-erro`
   const idAjuda = `${id}-ajuda`
 
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-bold">
+            <label htmlFor={id} className="block text-sm font-bold text-tinta">
         {rotulo}
+        {obrigatorio && (
+          <span aria-hidden="true" className="ml-0.5 text-erro">
+            *
+          </span>
+        )}
       </label>
       <input
         id={id}
-        aria-invalid={erro ? true : undefined}
+        aria-required={obrigatorio || undefined}
         aria-describedby={erro ? idErro : ajuda ? idAjuda : undefined}
-        className={`mt-1 w-full rounded border bg-white px-3 py-2 ${
+        className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-2.5 text-tinta transition focus:border-primaria focus:outline-none focus:ring-4 focus:ring-primaria/15 ${
           erro ? 'border-erro' : 'border-borda'
         } ${className}`}
         {...resto}
       />
       {ajuda && !erro && (
-        <p id={idAjuda} className="mt-1 text-sm text-grafite-suave">
+        <p id={idAjuda} className="mt-1 text-sm text-tinta-fraca">
           {ajuda}
         </p>
       )}

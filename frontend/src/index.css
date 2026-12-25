@@ -1,19 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta do projecto */
-  --color-bordo: #702C3B;          /* primária: cabeçalho, botões, identidade */
-  --color-bordo-escuro: #5A2230;   /* hover da primária */
-  --color-bege: #F3EDE5;           /* fundo principal */
-  --color-grafite: #34343A;        /* texto */
-  --color-grafite-suave: #6B6B73;  /* texto secundário */
-  --color-dourado: #C49A62;        /* destaques (ex.: horário selecionado) */
-  --color-dourado-texto: #7A5A2B;  /* dourado legível sobre fundo claro */
-  --color-dourado-claro: #F1E4CF;  /* fundo de realce suave */
-  --color-borda: #8C857D;          /* contorno de campos */
-  --color-linha: #E1D6C8;          /* divisórias decorativas */
+  /* Marca */
+  --color-primaria: #0E7A5F;
+  --color-primaria-escura: #0A5C47;
+  --color-primaria-media: #12906F;   /* só texto grande, bordas e fundos */
+  --color-primaria-clara: #17A57E;   /* só decoração */
+  --color-primaria-viva: #1FBF93;    /* só decoração */
+  --color-menta: #E6F5EF;
+  --color-menta-suave: #F2FAF6;
 
-  /* Estados: sempre acompanhados de texto ou ícone */
+  /* Secundária */
+  --color-petroleo: #0B3B5C;
+  --color-petroleo-medio: #14507A;
+
+  /* Neutros com um toque de verde */
+  --color-fundo: #F7FBF9;
+  --color-fundo-alt: #EDF5F1;
+  --color-tinta: #14231F;
+  --color-tinta-suave: #3E524C;
+  --color-tinta-fraca: #566B64;
+  --color-linha: #DCE8E2;
+  --color-borda: #7F948B;            /* contorno de campos: 3,2:1 sobre branco */
+
+  /* Acento: poucos detalhes por ecrã */
+  --color-ambar: #F2B84B;
+  --color-ambar-suave: #FDF3DC;
+  --color-ambar-texto: #8A6414;
+
+  /* Estados: sempre com texto ou ícone */
   --color-erro: #B3261E;
   --color-erro-fundo: #FBE9E7;
   --color-sucesso: #2E6B4F;
@@ -24,15 +39,41 @@
   --color-info-fundo: #E6EFF5;
 
   --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  --shadow-suave: 0 1px 2px rgb(20 35 31 / 0.06), 0 2px 8px rgb(20 35 31 / 0.04);
+  --shadow-media: 0 8px 24px rgb(14 122 95 / 0.10), 0 2px 6px rgb(20 35 31 / 0.05);
+  --shadow-forte: 0 24px 60px rgb(14 122 95 / 0.16), 0 4px 12px rgb(20 35 31 / 0.06);
+  --shadow-botao: 0 6px 18px rgb(14 122 95 / 0.28);
+  --shadow-botao-forte: 0 10px 26px rgb(14 122 95 / 0.36);
 }
 
 html {
-  background-color: var(--color-bege);
-  color: var(--color-grafite);
-  line-height: 1.6;
+  background-color: var(--color-fundo);
+  color: var(--color-tinta);
+  line-height: 1.65;
+  scroll-padding-top: 6rem; /* o foco não fica escondido atrás do cabeçalho */
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-bordo);
+  outline: 2px solid var(--color-primaria);
   outline-offset: 2px;
+}
+
+@layer components {
+  .botao-primario {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-br from-primaria to-primaria-escura px-5 py-2.5 text-sm font-bold text-white shadow-botao transition duration-200 hover:-translate-y-px hover:shadow-botao-forte;
+  }
+  .botao-contorno {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-[1.5px] border-primaria bg-white px-5 py-2.5 text-sm font-bold text-primaria transition duration-200 hover:bg-menta-suave;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -8,6 +8,7 @@ import { useAuth } from '../auth/AuthContext'
 import { rotaInicial } from '../auth/rotas'
 import Campo from '../componentes/Campo'
 import Selecao from '../componentes/Selecao'
+import { HeartHandshake, KeyRound, MapPin, UserRound, type LucideIcon } from 'lucide-react'
 
 interface Formulario {
   nome: string
@@ -34,11 +35,24 @@ const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const REGEX_LOGIN = /^[A-Za-z0-9._-]+$/
 const REGEX_PASSWORD = /^(?=.*[A-Za-z])(?=.*\d).+$/
 
-function Seccao({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+function Seccao({
+  icone: Icone,
+  titulo,
+  children,
+}: {
+  icone: LucideIcon
+  titulo: string
+  children: React.ReactNode
+}) {
   return (
-    <section>
-      <h2 className="border-b border-linha pb-2 text-lg font-bold text-bordo">{titulo}</h2>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">{children}</div>
+    <section className="rounded-2xl border border-linha bg-white p-6 shadow-suave">
+      <h2 className="flex items-center gap-3 text-lg font-bold text-tinta">
+        <span className="grid h-9 w-9 place-items-center rounded-lg bg-menta text-primaria">
+          <Icone size={18} aria-hidden="true" />
+        </span>
+        {titulo}
+      </h2>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">{children}</div>
     </section>
   )
 }
@@ -94,22 +108,30 @@ export default function Registo() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-bordo">Criar conta de utente</h1>
-      <p className="mt-2 text-grafite-suave">
+      <h1 className="text-3xl font-bold tracking-tight text-tinta md:text-4xl">
+        Criar conta de utente
+      </h1>
+      <p className="mt-2 text-tinta-suave">
         Preencha os seus dados para aceder às marcações e ao seu registo clínico.
+      </p>
+      <p className="mt-1 text-sm text-tinta-fraca">
+        Os campos marcados com <span className="text-erro">*</span> são obrigatórios.
       </p>
 
       {erroGeral && (
-        <p role="alert" className="mt-6 border-l-4 border-erro bg-erro-fundo px-3 py-2 text-sm text-erro">
+        <p
+          role="alert"
+          className="mt-6 rounded-xl border border-erro/30 bg-erro-fundo px-4 py-3 text-sm text-erro"
+        >
           {erroGeral}
         </p>
       )}
 
-      <form onSubmit={aoSubmeter} noValidate className="mt-8 space-y-10">
-        <Seccao titulo="Dados pessoais">
+      <form onSubmit={aoSubmeter} noValidate className="mt-8 space-y-6">
+        <Seccao icone={UserRound} titulo="Dados pessoais">
           <div className="sm:col-span-2">
             <Campo
-              rotulo="Nome completo"
+              rotulo="Nome completo" obrigatorio
               autoComplete="name"
               erro={errors.nome?.message}
               {...register('nome', {
@@ -119,7 +141,7 @@ export default function Registo() {
             />
           </div>
           <Campo
-            rotulo="Data de nascimento"
+            rotulo="Data de nascimento" obrigatorio
             type="date"
             max={hoje}
             autoComplete="bday"
@@ -130,7 +152,7 @@ export default function Registo() {
             })}
           />
           <Campo
-            rotulo="Telefone"
+            rotulo="Telefone" obrigatorio
             type="tel"
             autoComplete="tel"
             ajuda="Número angolano, 9 dígitos. Ex.: 923 456 789"
@@ -145,7 +167,7 @@ export default function Registo() {
           />
           <div className="sm:col-span-2">
             <Campo
-              rotulo="Email"
+              rotulo="Email" obrigatorio
               type="email"
               autoComplete="email"
               erro={errors.email?.message}
@@ -157,32 +179,32 @@ export default function Registo() {
           </div>
         </Seccao>
 
-        <Seccao titulo="Morada">
+        <Seccao icone={MapPin} titulo="Morada">
           <div className="sm:col-span-2">
             <Campo
-              rotulo="Morada"
+              rotulo="Morada" obrigatorio
               autoComplete="street-address"
               erro={errors.morada?.message}
               {...register('morada', { required: 'Indique a morada.' })}
             />
           </div>
           <Campo
-            rotulo="Localidade"
+            rotulo="Localidade" obrigatorio
             autoComplete="address-level2"
             erro={errors.localidade?.message}
             {...register('localidade', { required: 'Indique a localidade.' })}
           />
           <Campo
-            rotulo="Código postal"
+            rotulo="Código postal" obrigatorio
             autoComplete="postal-code"
             erro={errors.codigoPostal?.message}
             {...register('codigoPostal', { required: 'Indique o código postal.' })}
           />
         </Seccao>
 
-        <Seccao titulo="Entidade financeira">
+        <Seccao icone={HeartHandshake} titulo="Entidade financeira">
           <Selecao
-            rotulo="Entidade"
+            rotulo="Entidade" obrigatorio
             disabled={entidades.isLoading}
             erro={
               errors.entidadeFinanceiraId?.message ??
@@ -198,16 +220,16 @@ export default function Registo() {
             ))}
           </Selecao>
           <Campo
-            rotulo="Número de utente na entidade"
+            rotulo="Número de utente na entidade" obrigatorio
             erro={errors.numeroUtenteEntidade?.message}
             {...register('numeroUtenteEntidade', { required: 'Indique o número de utente.' })}
           />
         </Seccao>
 
-        <Seccao titulo="Dados de acesso">
+        <Seccao icone={KeyRound} titulo="Dados de acesso">
           <div className="sm:col-span-2">
             <Campo
-              rotulo="Login"
+              rotulo="Login" obrigatorio
               autoComplete="username"
               autoCapitalize="none"
               ajuda="3 a 50 caracteres: letras, números, ponto, hífen e sublinhado."
@@ -224,7 +246,7 @@ export default function Registo() {
             />
           </div>
           <Campo
-            rotulo="Palavra-passe"
+            rotulo="Palavra-passe" obrigatorio
             type="password"
             autoComplete="new-password"
             ajuda="8 a 72 caracteres, com pelo menos uma letra e um número."
@@ -237,7 +259,7 @@ export default function Registo() {
             })}
           />
           <Campo
-            rotulo="Confirmar palavra-passe"
+            rotulo="Confirmar palavra-passe" obrigatorio
             type="password"
             autoComplete="new-password"
             erro={errors.confirmarPassword?.message}
@@ -252,13 +274,13 @@ export default function Registo() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="rounded bg-bordo px-8 py-3 font-bold text-white hover:bg-bordo-escuro disabled:opacity-60"
+            className="botao-primario rounded-xl px-8 py-3 font-bold disabled:opacity-60"
           >
             {isSubmitting ? 'A criar conta…' : 'Criar conta'}
           </button>
-          <p className="text-sm text-grafite-suave">
+          <p className="text-sm text-tinta-suave">
             Já tem conta?{' '}
-            <Link to="/entrar" className="font-bold text-bordo underline">
+            <Link to="/entrar" className="font-bold text-primaria underline">
               Entrar
             </Link>
           </p>
