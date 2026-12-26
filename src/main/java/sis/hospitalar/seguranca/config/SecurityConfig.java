@@ -44,6 +44,7 @@ public class SecurityConfig {
                                 "/api/exames/**",
                                 "/actuator/health").permitAll()
                         .requestMatchers("/api/marcacoes/**").hasAuthority(Perfil.UTENTE.autoridade())
+                        .requestMatchers("/api/rcu/**").hasAuthority(Perfil.UTENTE.autoridade())
                         .anyRequest().authenticated())
                 .addFilterBefore(new JwtAuthenticationFilter(jwtService, tokensRevogados),
                         UsernamePasswordAuthenticationFilter.class);

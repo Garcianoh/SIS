@@ -12,7 +12,6 @@ import sis.hospitalar.notificacao.domain.TipoNotificacao;
 
 import org.springframework.data.jpa.repository.Modifying;
 import sis.hospitalar.notificacao.domain.EstadoNotificacao;
-import sis.hospitalar.notificacao.domain.EstadoNotificacao;
 
 public interface NotificacaoRepository extends JpaRepository<Notificacao, UUID> {
 

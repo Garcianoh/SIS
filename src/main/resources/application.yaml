@@ -43,6 +43,7 @@ sis:
   seguranca:
     origem-permitida: http://localhost:5173
     cookie.seguro: false
+    rcu-chave: ${RCU_CHAVE}
     jwt:
       segredo: ${JWT_SECRET}
       access-ttl: 15m
