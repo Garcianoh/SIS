@@ -1,7 +1,7 @@
 const NOMES = ['', 'segundas', 'terças', 'quartas', 'quintas', 'sextas', 'sábados', 'domingos']
-//const ABREVIATURAS = ['', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+const ABREVIATURAS = ['', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
 
-//[1, 3] -> "Segundas e quartas" */
+// [1, 3] -> "Segundas e quartas"
 export function textoDosDias(dias: number[]): string {
   const nomes = dias.map((d) => NOMES[d]).filter(Boolean)
   if (nomes.length === 0) return 'Sem dias de atendimento'
@@ -14,4 +14,4 @@ export function textoDosDias(dias: number[]): string {
 }
 
 export const abreviaturasDosDias = (dias: number[]): string[] =>
-  dias.map((d) => NOMES[d]).filter(Boolean)
+  dias.map((d) => ABREVIATURAS[d]).filter(Boolean)

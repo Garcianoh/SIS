@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { useEspecialidades, useMedicos } from '../api/catalogo'
 import type { Medico } from '../api/tipos'
 import CabecalhoPagina from '../componentes/CabecalhoPagina'
@@ -126,7 +126,7 @@ export default function Medicos() {
                         Dias de atendimento
                       </p>
                       <p className="sr-only">{textoDosDias(m.diasAtendimento)}</p>
-                      <ul aria-hidden="true" className="mt-2 flex flex-wrap gap-1.5">
+                                            <ul aria-hidden="true" className="mt-2 flex flex-wrap gap-1.5">
                         {abreviaturasDosDias(m.diasAtendimento).map((d) => (
                           <li
                             key={d}
@@ -136,6 +136,13 @@ export default function Medicos() {
                           </li>
                         ))}
                       </ul>
+
+                      <Link
+                        to={`/utente/marcar?medico=${m.id}`}
+                        className="botao-primario mt-5 inline-flex rounded-xl px-5 py-2.5 text-sm font-bold"
+                      >
+                        Marcar consulta
+                      </Link>
                     </div>
                   </li>
                 ))}

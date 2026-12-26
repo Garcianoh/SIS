@@ -7,6 +7,10 @@ import Especialidades from './paginas/Especialidades'
 import Medicos from './paginas/Medicos'
 import Exames from './paginas/Exames'
 import Inicio from './paginas/Inicio'
+import MinhasMarcacoes from './paginas/MinhasMarcacoes'
+import MarcarConsulta from './paginas/MarcarConsulta'
+import ReagendarMarcacao from './paginas/ReagendarMarcacao'
+import MeuRcu from './paginas/MeuRcu'
 
 function EmConstrucao({ titulo }: { titulo: string }) {
   return (
@@ -32,7 +36,10 @@ export default function App() {
           <Route path="entrar" element={<Login />} />
           <Route path="registar" element={<Registo />} />
           <Route element={<RotaProtegida perfis={['UTENTE']} />}>
-            <Route path="utente" element={<EmConstrucao titulo="Área do utente" />} />
+            <Route path="utente" element={<MinhasMarcacoes/>} />
+            <Route path="utente/marcar" element={<MarcarConsulta />} />
+            <Route path="utente/marcacoes/:id/reagendar" element={<ReagendarMarcacao />} />
+            <Route path="utente/rcu" element={<MeuRcu />} />
           </Route>
           <Route element={<RotaProtegida perfis={['CLINICO']} />}>
             <Route path="clinico" element={<EmConstrucao titulo="Área clínica" />} />

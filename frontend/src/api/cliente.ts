@@ -96,4 +96,8 @@ export const api = {
   get: <T>(caminho: string) => pedido<T>(caminho),
   post: <T>(caminho: string, corpo?: unknown, opcoes?: Pick<Opcoes, 'semRenovacao'>) =>
     pedido<T>(caminho, { method: 'POST', corpo, ...opcoes }),
+  patch: <T>(caminho: string, corpo?: unknown, opcoes?: Pick<Opcoes, 'semRenovacao'>) =>
+    pedido<T>(caminho, { method: 'PATCH', corpo, ...opcoes }),
+  put: <T>(caminho: string, corpo?: unknown, opcoes?: Pick<Opcoes, 'semRenovacao'>) =>
+    pedido<T>(caminho, { method: 'PUT', corpo, ...opcoes }),
 }
